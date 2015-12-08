@@ -1,5 +1,9 @@
-####Flights found by our users in the last 48 hours
-* getLatestPrices($origin = '', $destination = '', $one_way = false, $currency = 'rub', $period_type = 'year', $page = 1, $limit = 30, $show_to_affiliates = true, $sorting = 'price', $trip_class = TicketsService::ECONOMY_CLASS, $trip_duration = 0)
+####getLatestPrices
+
+Flights found by our users in the last 48 hours
+```php
+getLatestPrices($origin = '', $destination = '', $one_way = false, $currency = 'rub', $period_type = 'year', $page = 1, $limit = 30, $show_to_affiliates = true, $sorting = 'price', $trip_class = TicketsService::ECONOMY_CLASS, $trip_duration = 0)
+```
 
 ####Prices for each day of the month, grouped by number of stops
 * getMonthMatrix($origin, $destination, $month, $currency = 'rub', $show_to_affiliates = true)
