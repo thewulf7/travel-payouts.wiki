@@ -207,14 +207,96 @@ $ticket = $ticketService->getCheap('LED', 'HKT', '2016-02', '2016-03');
 ```
 
 ***
-####Non-stop tickets. Returns the cheapest non-stop tickets for the selected route with filters by departure and return date.
-* getDirect($origin, $destination, $depart_date = '', $return_date = '', $currency = 'rub')
- 
-####Cheapest tickets grouped by month
-* getMonthly($origin, $destination, $currency = 'rub')
- 
-####Returns most popular routes for selected origin
-* getPopularRoutesFromCity($origin)
 
-####Returns the routes that an airline flies and sorts them by popularity.
-* getAirlineDirections($airline_code, $limit = 30)
+###getDirect
+
+Non-stop tickets. Returns the cheapest non-stop tickets for the selected route with filters by departure and return date.
+
+#####Method
+```php
+getDirect($origin, $destination, $depart_date = '', $return_date = '', $currency = 'rub')
+```
+
+#####Parameters
+```php
+@param string $origin      City IATA code.
+@param string $destination City IATA code.
+@param string $depart_date Depart date in format '%Y-%m-%d'.
+@param string $return_date Return date in format '%Y-%m-%d'.
+@param string $currency    Currency of prices. Default value is rub.
+```
+
+#####Example
+
+```php
+$tickets = $ticketsService->getDirect('MOW', 'JFK', '2016-02', '2016-03');
+```
+
+***
+ 
+###getMonthly
+
+Cheapest tickets grouped by month
+
+#####Method
+```php
+getMonthly($origin, $destination, $currency = 'rub')
+```
+
+#####Parameters
+```php
+@param string $origin      City IATA code.
+@param string $destination City IATA code.
+@param string $currency    Currency of prices. Default value is rub.
+```
+
+#####Example
+
+```php
+$tickets = $ticketsService->getMonthly('MOW', 'JFK');
+```
+
+*** 
+
+###getPopularRoutesFromCity
+
+Returns most popular routes for selected origin
+
+#####Method
+```php
+getPopularRoutesFromCity($origin)
+```
+
+#####Parameters
+```php
+@param string $origin City IATA code.
+```
+
+#####Example
+
+```php
+$tickets = $ticketsService->getPopularRoutesFromCity('LED');
+```
+
+***
+
+###getAirlineDirections
+
+Returns the routes that an airline flies and sorts them by popularity.
+
+#####Method
+```php
+getAirlineDirections($airline_code, $limit = 30)
+```
+
+#####Parameters
+```php
+@param string $airline_code Company IATA code.
+@param int    $limit        Number of records. Default value: 30. Max value: 1000
+```
+
+#####Example
+
+```php
+$direction = $ticketsService->getAirlineDirections('SU', 10);
+```
